@@ -1,0 +1,28 @@
+# Diamond DAG (4 nodes) Gauss-IG sanity experiment.
+# All quantities float64; cpu for full determinism via torch.Generator(seed).
+
+seed: 0
+
+channel:
+  d: 4                           # vector dimension
+  sigma1: 0.5                    # noise std at V_1
+  sigma2: 0.5                    # noise std at V_2
+  sigma3: 0.3                    # noise std at Y
+  init:
+    A1_seed: 1                   # seeded random matrix; entries N(0, 1/d)
+    A2_seed: 2
+    B1_scale: 0.5                # B_1 = 0.5 * I_d
+    B2_scale: 0.5                # B_2 = 0.5 * I_d
+
+sample_sizes: [256, 1024, 4096, 16384, 65536, 262144]
+n_seeds: 20
+device: cpu
+
+fd_check:
+  enabled: true
+  eps: 1.0e-5
+  max_abs_tol: 1.0e-4
+
+output:
+  results_path: results/results.npz
+  figures_dir: figures

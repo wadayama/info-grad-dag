@@ -1,0 +1,38 @@
+# exp03 -- DSM-IG vs Gauss-IG PGA on the high-dim nonlinear multipath DAG.
+# Setup matches TWC manuscript Section VIII-C.
+#
+# Y = tanh(W1 X) + W2 X + Z_eff,  Z_eff ~ N(0, sigma_eff^2 I_m).
+# sigma_eff^2 = sigma1^2 + sigma2^2 + sigma3^2 = 3 * 0.09 = 0.27.
+
+channel:
+  d: 8                            # input dim
+  m: 8                            # output dim
+  sigma1: 0.3                     # sqrt(0.09)
+  sigma2: 0.3
+  sigma3: 0.3
+
+constraint:
+  power_budget: 10.0              # ||W1||_F^2 + ||W2||_F^2 <= P
+
+pga:
+  step_size: 0.05
+  num_iters: 50
+  mi_eval_interval: 5             # every 5 PGA iters; final iter is also recorded
+
+dsmig:
+  batch_size: 128                 # B_grad: VJP batch size
+  dsm_steps_per_iter: 5           # S_inner
+  dsm_warmstart_steps: 1000
+  dsm_batch: 4096                 # B_dsm
+  lr_score: 1.0e-3
+  score_hidden: 128
+  score_layers: 3
+
+gaussig:
+  n_samples: 128                  # matches DSM-IG B_grad
+
+n_seeds: 5
+device: cpu                       # MPS optional but CPU is fully deterministic
+output:
+  results_path: results/results.npz
+  figures_dir: figures

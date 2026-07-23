@@ -1,0 +1,11 @@
+--- Per-iteration gradient-step wallclock benchmark ---
+  Channel: d=m=8, sigma_eff^2 = 0.27 (3 * 0.3^2), CPU torch.float32
+  DSM-IG: S_inner=5, B_dsm=4096, B_grad=128, score MLP 3x128 SiLU, AdamW lr=1e-3
+  Gauss-IG: N_samples=128, closed-form moments, no NN
+
+  [DSM-IG] warmstarting score model (1000 DSM steps) ...
+
+--- Results (50 timed iterations after 2 warmup) ---
+  DSM-IG  per-iter grad step:  13.71 +-  1.34 ms
+  Gauss-IG per-iter grad step:   0.13 +-  0.01 ms
+  Ratio  DSM-IG / Gauss-IG  :  102.7x

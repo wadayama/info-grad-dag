@@ -1,0 +1,35 @@
+# Scalar (d=1) diamond DAG: b1 sweep + Gauss-IG sanity check.
+# Reader-friendly figure: I(b1) (panel a) and dI/db1 vs b1 (panel b).
+
+seed: 0
+
+channel:
+  a1: 1.0                          # X -> V_1 gain
+  a2: 1.0                          # X -> V_2 gain
+  b2_fixed: 1.0                    # V_2 -> Y gain (held fixed during sweep)
+  sigma1: 0.5                      # noise std at V_1
+  sigma2: 0.5                      # noise std at V_2
+  sigma3: 0.3                      # noise std at Y
+
+sweep:
+  param: b1                        # parameter to sweep
+  grid_min: 0.0
+  grid_max: 3.0
+  grid_n:   41
+  sample_sizes: [256, 16384]       # noisy and clean estimates overlaid
+
+error_vs_N:
+  operating_point_frac: 0.5        # b1 = frac * b1_star  (off-optimum so grad != 0)
+  sample_sizes: [256, 1024, 4096, 16384, 65536, 262144]
+
+n_seeds: 30
+device: cpu
+
+fd_check:
+  enabled: true
+  eps: 1.0e-5
+  max_abs_tol: 1.0e-4
+
+output:
+  results_path: results/results.npz
+  figures_dir: figures
