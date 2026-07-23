@@ -61,7 +61,26 @@ uv run python run.py --config config.yaml
 Results are written to `results/` and figures to `figures/` inside each
 experiment folder. All figures in the paper were produced by these scripts
 from actual runs; the committed `results.npz` files are the raw outputs
-backing the published figures.
+backing the published figures. (exp04 uses a multi-step pipeline — see its
+README.)
+
+## Reproducibility notes
+
+All experiments fix their random seeds. Re-running on the same platform
+class (macOS/arm64, CPU) with newer library versions (torch 2.11 → 2.13,
+numpy 2.4 → 2.5) reproduces the committed results as follows:
+
+- **exp01**: bit-exact.
+- **exp02**: max relative deviation ≤ 1e-12 (floating-point noise).
+- **exp03**: MI trajectories reproduce (headline values 8.549 ± 0.021 /
+  8.555 ± 0.010 nat match the paper); only wall-clock timing arrays are
+  machine-dependent.
+- **exp04**: PGA trajectories and the (deterministic) Gauss-surrogate
+  bound arrays reproduce exactly; SFB-based MI evaluations involve
+  score-network training inside the evaluator, so those absolute MI
+  values may vary by a few hundredths of a nat across torch versions
+  (well inside the ±0.04 nat seed spread). Wall-clock arrays are
+  machine-dependent.
 
 ## License
 
