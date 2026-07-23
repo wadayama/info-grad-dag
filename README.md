@@ -81,6 +81,16 @@ numpy 2.4 → 2.5) reproduces the committed results as follows:
   values may vary by a few hundredths of a nat across torch versions
   (well inside the ±0.04 nat seed spread). Wall-clock arrays are
   machine-dependent.
+- **exp05**: with score updates MI reaches ≈ 8.5 nat and without them
+  it stalls at ≈ 0, as in the paper; the exact per-iteration values
+  vary slightly with the torch version (DSM training).
+- **exp06**: PGA with score fine-tuning tracks the analytical optimum
+  (0.327 vs. 0.328 nat) and the no-update ablation stalls at a
+  suboptimal point, as in the paper.
+
+The ITW-era scripts (exp05/exp06) write their figure into the current
+directory; the committed `figures/` copies are the exact manuscript
+versions.
 
 ## License
 
